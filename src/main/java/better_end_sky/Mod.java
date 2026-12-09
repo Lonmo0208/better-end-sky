@@ -8,7 +8,12 @@ import net.minecraft.world.level.dimension.DimensionType;
 
 public class Mod {
 
-    public static EndSkyRenderer endSkyRenderer = new EndSkyRenderer();
+    /**
+     * The renderer of the most recently constructed {@code SkyRenderer}, used only to extract the render
+     * state. Drawing goes through the per-{@code SkyRenderer} instance, so closing a disposed renderer can
+     * never close the buffers of the one that replaced it.
+     */
+    public static EndSkyRenderer endSkyRenderer;
     public static final EndSkyRenderState endSkyRenderState = new EndSkyRenderState();
 
     public static boolean hasBetterSky(ClientLevel level) {

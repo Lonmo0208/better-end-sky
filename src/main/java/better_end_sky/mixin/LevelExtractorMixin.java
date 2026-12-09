@@ -21,7 +21,9 @@ public class LevelExtractorMixin {
 
     @Inject(method = "extract", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/SkyRenderer;extractRenderState(Lnet/minecraft/client/multiplayer/ClientLevel;FLnet/minecraft/client/Camera;Lnet/minecraft/client/renderer/state/level/SkyRenderState;)V"))
     public void extractEndSkyRenderState(DeltaTracker deltaTracker, Camera camera, float deltaPartialTick, CallbackInfo ci) {
-        Mod.endSkyRenderer.extractRenderState(level, Mod.endSkyRenderState);
+        if (Mod.endSkyRenderer != null) {
+            Mod.endSkyRenderer.extractRenderState(level, Mod.endSkyRenderState);
+        }
     }
 
     @Inject(method = "extract", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/state/level/LevelRenderState;reset()V"))
